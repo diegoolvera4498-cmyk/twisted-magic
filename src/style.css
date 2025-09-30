@@ -1,0 +1,117 @@
+:root{
+  --bg-dark: #05030a;
+  --accent: #49d1ff;
+  --soft-blue: #4fb6ff;
+  --glow: 0 0 30px rgba(73,209,255,0.14);
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;font-family: 'Orbitron', sans-serif;background:var(--bg-dark);color:#fff}
+
+#app {
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* Particles cubren todo */
+.particles { position: absolute; inset:0; z-index: 0; }
+
+/* Contenido encima de las partículas */
+.overlay {
+  position: relative;
+  z-index: 5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:100vh;
+  padding:2rem;
+}
+
+/* Título */
+.title {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  letter-spacing: 0.12em;
+  color: #e9fbff;
+  text-shadow: 0 0 18px rgba(73,209,255,0.18), 0 6px 30px rgba(0,0,0,0.6);
+  margin-bottom:1.6rem;
+}
+
+/* Símbolos contenedor */
+.symbols {
+  display:flex;
+  gap: 1.2rem;
+  align-items:center;
+  justify-content:center;
+  margin-top: 0.8rem;
+  flex-wrap:wrap;
+}
+
+/* Cada símbolo */
+.symbol {
+  width:92px;
+  height:92px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  transition: transform 300ms ease;
+  cursor: default;
+}
+
+/* breve pulso */
+.symbol:hover { transform: translateY(-6px) scale(1.03); }
+
+/* glow con pseudo-elemento */
+.symbol::after {
+  content: "";
+  position:absolute;
+  inset: -8px;
+  border-radius:50%;
+  filter: blur(22px);
+  opacity:0.65;
+  z-index:-1;
+}
+
+.symbol svg { width:58px; height:58px; }
+
+/* colores */
+.earth { background: #1fa13f; }
+.earth::after { background: radial-gradient(closest-side, rgba(31,161,63,0.45), transparent); }
+
+.air { background: #6bd3ff; }
+.air::after { background: radial-gradient(closest-side, rgba(107,211,255,0.45), transparent); }
+
+.water { background: #0f6bff; }
+.water::after { background: radial-gradient(closest-side, rgba(15,107,255,0.45), transparent); }
+
+.fire { background: #ff4b4b; }
+.fire::after { background: radial-gradient(closest-side, rgba(255,75,75,0.45), transparent); }
+
+/* Sutileza de luces animadas detrás */
+.lights {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background: radial-gradient(600px 300px at 20% 30%, rgba(73,209,255,0.06), transparent 8%),
+              radial-gradient(500px 260px at 80% 70%, rgba(255,75,75,0.03), transparent 8%);
+  pointer-events:none;
+  animation: floatLights 8s ease-in-out infinite;
+}
+@keyframes floatLights {
+  0%{transform:translateY(0px) scale(1)}
+  50%{transform:translateY(8px) scale(1.02)}
+  100%{transform:translateY(0px) scale(1)}
+}
+
+/* Responsivo */
+@media (max-width:480px){
+  .symbols { gap:12px }
+  .symbol { width:72px; height:72px; }
+  .title { font-size: 2.4rem; }
+}
+
